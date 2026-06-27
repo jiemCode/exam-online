@@ -1,0 +1,174 @@
+// =========================================================
+// Exam Online - Microservice des gestion d'examens en ligne
+// =========================================================
+
+// ---------- GATEWAY ----------
+application {
+  config {
+    baseName gateway
+    applicationType gateway
+    packageName sn.uam.exam.gateway
+    authenticationType jwt
+    databaseType sql
+    devDatabaseType postgresql
+    prodDatabaseType postgresql
+    serviceDiscoveryType eureka
+    serverPort 8080
+    clientFramework no
+    buildTool maven
+    cacheProvider hazelcast
+    enableHibernateCache true
+    languages [fr, en]
+    nativeLanguage fr
+    testFrameworks []
+  }
+}
+
+// ---------- EXAMS ----------
+application {
+  config {
+    baseName examservice
+    applicationType microservice
+    packageName sn.uam.exam.examservice
+    authenticationType jwt
+    databaseType sql
+    devDatabaseType postgresql
+    prodDatabaseType postgresql
+    serviceDiscoveryType eureka
+    serverPort 8081
+    buildTool maven
+    cacheProvider hazelcast
+    enableHibernateCache true
+    skipUserManagement true
+    skipClient true
+    testFrameworks []
+  }
+  entities Quiz, Question, Choice, Submission, Answer
+}
+
+// ---------- AI-SERVICE ----------
+application {
+  config {
+    baseName aiservice
+    applicationType microservice
+    packageName sn.uam.exam.aiservice
+    authenticationType jwt
+    databaseType sql
+    devDatabaseType postgresql
+    prodDatabaseType postgresql
+    serviceDiscoveryType eureka
+    serverPort 8082
+    buildTool maven
+    cacheProvider no
+    skipUserManagement true
+    skipClient true
+    testFrameworks []
+  }
+  entities GenerationRequest, GeneratedQuestion
+}
+
+// =========================================================
+// Domaine fonctionnel
+// =========================================================
+
+// --- examservice ---
+entity Quiz {
+  title String required maxlength(200)
+  description String maxlength(1000)
+  durationMinutes Integer min(1)
+  createdBy String
+  createdDate Instant
+  published Boolean
+}
+
+entity Question {
+  statement String required maxlength(1000)
+  type QuestionType required
+  points Integer min(0)
+}
+
+enum QuestionType {
+  SINGLE_CHOICE,
+  MULTIPLE_CHOICE,
+  TRUE_FALSE,
+  OPEN
+}
+
+entity Choice {
+  label String required maxlength(500)
+  correct Boolean required
+}
+
+entity Submission {
+  studentLogin String required
+  startedAt Instant
+  submittedAt Instant
+  score Double
+}
+
+entity Answer {
+  questionId Long required
+  freeText String maxlength(2000)
+  selectedChoiceIds String     // CSV des IDs choisis
+}
+
+relationship OneToMany {
+  Quiz{questions} to Question{quiz(title) required}
+  Question{choices} to Choice{question required}
+  Submission{answers} to Answer{submission required}
+}
+
+relationship ManyToOne {
+  Submission{quiz(title) required} to Quiz
+}
+
+// --- aiservice ---
+entity GenerationRequest {
+  topic String required maxlength(200)
+  numberOfQuestions Integer required min(1) max(20)
+  difficulty Difficulty
+  requestedBy String
+  requestedAt Instant
+  status RequestStatus
+}
+
+enum Difficulty {
+  EASY, MEDIUM, HARD
+}
+
+enum RequestStatus {
+  PENDING, SUCCESS, FAILED
+}
+
+entity GeneratedQuestion {
+  statement String required maxlength(1000)
+  proposedChoices String maxlength(2000)
+  correctAnswer String maxlength(500)
+}
+
+relationship OneToMany {
+  GenerationRequest{questions} to GeneratedQuestion{request required}
+}
+
+// =========================================================
+// Mapping aux microservices
+// =========================================================
+microservice Quiz, Question, Choice, Submission, Answer with examservice
+microservice GenerationRequest, GeneratedQuestion with aiservice
+
+// Pagination
+paginate Quiz, Question, Submission, GenerationRequest with pagination
+service all with serviceClass
+dto * with mapstruct
+
+// =========================================================
+// Déploiement docker compose (Registry + DBs + Apps)
+// =========================================================
+deployment {
+  deploymentType docker-compose
+  appsFolders [gateway, examservice, aiservice]
+  dockerRepositoryName "examonline"
+  serviceDiscoveryType eureka
+  monitoring no
+  gatewayType SpringCloudGateway
+}
