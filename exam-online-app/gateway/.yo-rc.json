@@ -1,0 +1,26 @@
+{
+  "generator-jhipster": {
+    "applicationIndex": 0,
+    "applicationType": "gateway",
+    "authenticationType": "jwt",
+    "baseName": "gateway",
+    "buildTool": "maven",
+    "cacheProvider": "hazelcast",
+    "clientFramework": "no",
+    "databaseType": "sql",
+    "devDatabaseType": "postgresql",
+    "enableHibernateCache": true,
+    "entities": [],
+    "jhipsterVersion": "8.7.3",
+    "jwtSecretKey": "MTM5NTllMjhmMTQyYjNlNDFmMjE5ZGIwMGYyNDczNTNkZWY4MzM5MzdkMmE0NDRiOTYzOTBkZWYxNjEzMjM2YzBkMWQ4NmExZTJhNjc5NzU1NDczZjRkNGM2YzljZGY0MGY5Y2IyM2I5OGUzMzE2MTkwMWE1NGY2MzczYzYxMDY=",
+    "languages": ["fr", "en"],
+    "nativeLanguage": "fr",
+    "packageName": "sn.uam.exam.gateway",
+    "prodDatabaseType": "postgresql",
+    "reactive": true,
+    "serverPort": "8080",
+    "serviceDiscoveryType": "eureka",
+    "skipClient": true,
+    "testFrameworks": []
+  }
+}

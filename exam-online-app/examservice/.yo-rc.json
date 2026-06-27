@@ -1,0 +1,26 @@
+{
+  "generator-jhipster": {
+    "applicationIndex": 1,
+    "applicationType": "microservice",
+    "authenticationType": "jwt",
+    "baseName": "examservice",
+    "buildTool": "maven",
+    "cacheProvider": "hazelcast",
+    "databaseType": "sql",
+    "devDatabaseType": "postgresql",
+    "enableHibernateCache": true,
+    "entities": ["Quiz", "Question", "Choice", "Submission", "Answer"],
+    "jhipsterVersion": "8.7.3",
+    "jwtSecretKey": "YjVhYzhhOWY2YzE3NGNmM2FlZWI1ZjIzYTdkNmU4NzU1ZWY4ZWJhZmFhOGFiYTdkOGM5ZWFmYjkwNWQ5MmQwZTk0MWNkNGQxODRjOWQ4MzEwNmI4NmM2MjUwODAyYWQ4MWFkZTk3MDA3ODIwNjU0ZmU4NjFiMGEwZGNiYjM0YTg=",
+    "languages": ["en"],
+    "lastLiquibaseTimestamp": 1782558481000,
+    "nativeLanguage": "en",
+    "packageName": "sn.uam.exam.examservice",
+    "prodDatabaseType": "postgresql",
+    "serverPort": "8081",
+    "serviceDiscoveryType": "eureka",
+    "skipClient": true,
+    "skipUserManagement": true,
+    "testFrameworks": []
+  }
+}

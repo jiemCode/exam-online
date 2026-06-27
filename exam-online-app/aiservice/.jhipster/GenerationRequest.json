@@ -1,0 +1,56 @@
+{
+  "annotations": {
+    "changelogDate": "20260627110401"
+  },
+  "applications": ["aiservice"],
+  "clientRootFolder": "aiservice",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "topic",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "200"
+    },
+    {
+      "fieldName": "numberOfQuestions",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required", "min", "max"],
+      "fieldValidateRulesMax": "20",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "difficulty",
+      "fieldType": "Difficulty",
+      "fieldValues": "EASY,MEDIUM,HARD"
+    },
+    {
+      "fieldName": "requestedBy",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "requestedAt",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "RequestStatus",
+      "fieldValues": "PENDING,SUCCESS,FAILED"
+    }
+  ],
+  "microserviceName": "aiservice",
+  "name": "GenerationRequest",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "generatedQuestion",
+      "otherEntityRelationshipName": "request",
+      "relationshipName": "questions",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

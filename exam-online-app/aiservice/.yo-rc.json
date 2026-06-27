@@ -1,0 +1,25 @@
+{
+  "generator-jhipster": {
+    "applicationIndex": 2,
+    "applicationType": "microservice",
+    "authenticationType": "jwt",
+    "baseName": "aiservice",
+    "buildTool": "maven",
+    "cacheProvider": "no",
+    "databaseType": "sql",
+    "devDatabaseType": "postgresql",
+    "entities": ["GenerationRequest", "GeneratedQuestion"],
+    "jhipsterVersion": "8.7.3",
+    "jwtSecretKey": "OTU2NDcxY2ZmMDcxODhlNzAxZWUwZGIwMmU5YThhNmM0ZjQ1M2I4YmI4YmQ4ZjRmYjk0OTEwZDUzYzVlYWY3NWM4MTk3MWUwMmI2ODYxMGQyMTFiN2RkOTUyYjhiNjBiYTFlYWIxMTg3MmI5ZmQ1Yjc4ZDQxM2QyMjM5ZDZkOGM=",
+    "languages": ["en"],
+    "lastLiquibaseTimestamp": 1782558301000,
+    "nativeLanguage": "en",
+    "packageName": "sn.uam.exam.aiservice",
+    "prodDatabaseType": "postgresql",
+    "serverPort": "8082",
+    "serviceDiscoveryType": "eureka",
+    "skipClient": true,
+    "skipUserManagement": true,
+    "testFrameworks": []
+  }
+}

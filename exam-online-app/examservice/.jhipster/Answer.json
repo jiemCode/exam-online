@@ -1,0 +1,40 @@
+{
+  "annotations": {
+    "changelogDate": "20260627110801"
+  },
+  "applications": ["examservice"],
+  "clientRootFolder": "examservice",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "questionId",
+      "fieldType": "Long",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "freeText",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "2000"
+    },
+    {
+      "fieldName": "selectedChoiceIds",
+      "fieldType": "String"
+    }
+  ],
+  "microserviceName": "examservice",
+  "name": "Answer",
+  "relationships": [
+    {
+      "otherEntityName": "submission",
+      "otherEntityRelationshipName": "answers",
+      "relationshipName": "submission",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

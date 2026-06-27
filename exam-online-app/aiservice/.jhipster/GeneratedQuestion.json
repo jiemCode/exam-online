@@ -1,0 +1,43 @@
+{
+  "annotations": {
+    "changelogDate": "20260627110501"
+  },
+  "applications": ["aiservice"],
+  "clientRootFolder": "aiservice",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "statement",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "1000"
+    },
+    {
+      "fieldName": "proposedChoices",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "2000"
+    },
+    {
+      "fieldName": "correctAnswer",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    }
+  ],
+  "microserviceName": "aiservice",
+  "name": "GeneratedQuestion",
+  "relationships": [
+    {
+      "otherEntityName": "generationRequest",
+      "otherEntityRelationshipName": "questions",
+      "relationshipName": "request",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

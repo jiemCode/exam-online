@@ -1,0 +1,14 @@
+#common configuration shared between all applications
+configserver:
+  name: Service Registry
+  status: Connected to the JHipster Registry running in Docker
+
+jhipster:
+  security:
+    authentication:
+      jwt:
+        base64-secret: MzU3ODE5MTE0NzAwNmE5NmVkYzBiYjU5NTUzMWEzM2Y0YmFhMDdiNmYwMWYyYjI2NWRhZWE2OGRlYWU5NzdjYjNiZWEwYjRlMmEzYTY5MjhkYmMwNDA0ZTQ3ZDIxYTcyYmFmNg==
+eureka:
+  client:
+    service-url:
+      defaultZone: http://admin:${jhipster.registry.password}@jhipster-registry:8761/eureka/

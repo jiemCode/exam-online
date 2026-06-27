@@ -1,0 +1,15 @@
+{
+  "generator-jhipster": {
+    "adminPassword": "admin",
+    "appsFolders": ["gateway", "examservice", "aiservice"],
+    "clusteredDbApps": [],
+    "deploymentType": "docker-compose",
+    "directoryPath": "../",
+    "dockerRepositoryName": "examonline",
+    "gatewayType": "SpringCloudGateway",
+    "jhipsterVersion": "8.7.3",
+    "jwtSecretKey": "MzU3ODE5MTE0NzAwNmE5NmVkYzBiYjU5NTUzMWEzM2Y0YmFhMDdiNmYwMWYyYjI2NWRhZWE2OGRlYWU5NzdjYjNiZWEwYjRlMmEzYTY5MjhkYmMwNDA0ZTQ3ZDIxYTcyYmFmNg==",
+    "monitoring": "no",
+    "serviceDiscoveryType": "eureka"
+  }
+}
